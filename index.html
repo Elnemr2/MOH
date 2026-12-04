@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHERRIES / CROSS — Completed Responses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative confetti layer -->
+  <div class="confetti-bg" aria-hidden="true">
+    <span class="confetti c1"></span>
+    <span class="confetti c2"></span>
+    <span class="confetti c3"></span>
+    <span class="confetti c4"></span>
+    <span class="confetti c5"></span>
+    <span class="confetti c6"></span>
+    <span class="confetti c7"></span>
+    <span class="confetti c8"></span>
+    <span class="confetti c9"></span>
+    <span class="confetti c10"></span>
+    <span class="confetti c11"></span>
+    <span class="confetti c12"></span>
+  </div>
+
+  <!-- Top utility bar (hidden in print/export) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span id="statusBadge" class="status-badge status-sample">
+        <span class="dot"></span>
+        <span id="statusText">Connecting...</span>
+      </span>
+      <span id="lastUpdated" class="last-updated"></span>
+    </div>
+    <div class="toolbar-right">
+      <button id="refreshBtn" class="tool-btn" type="button" title="Fetch latest responses now">
+        ↻ Refresh
+      </button>
+      <label class="auto-refresh-toggle" title="Automatically refresh every 60 seconds">
+        <input id="autoRefreshCheck" type="checkbox" checked />
+        <span>Auto-update (60s)</span>
+      </label>
+      <button id="settingsBtn" class="tool-btn" type="button" title="Configure column names or Apps Script URL">
+        ⚙ Settings
+      </button>
+    </div>
+  </div>
+
+  <main class="poster" id="posterRoot">
+    <!-- Hero Banner -->
+    <header class="hero">
+      <div class="date-pill">
+        <span class="star">★</span>
+        <span id="heroDate">LOADING DATE...</span>
+        <span class="star">★</span>
+      </div>
+
+      <div class="hero-stage">
+        <!-- Left Trophy SVG -->
+        <div class="trophy-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="trophy-svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF2A6" />
+                <stop offset="45%" stop-color="#FFD13B" />
+                <stop offset="100%" stop-color="#D98A00" />
+              </linearGradient>
+            </defs>
+            <!-- Handles -->
+            <path d="M28 32 C10 32, 10 62, 30 62" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+            <path d="M92 32 C110 32, 110 62, 90 62" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+            <!-- Cup -->
+            <path d="M28 22 H92 L85 62 C82 78, 70 84, 60 84 C50 84, 38 78, 35 62 Z" fill="url(#goldGrad)" stroke="#B87000" stroke-width="2" />
+            <!-- Star -->
+            <polygon points="60,36 65,48 78,49 68,57 71,70 60,63 49,70 52,57 42,49 55,48" fill="#FFF7CC" opacity="0.9" />
+            <!-- Stem & Base -->
+            <rect x="53" y="84" width="14" height="14" fill="url(#goldGrad)" />
+            <rect x="38" y="96" width="44" height="12" rx="4" fill="#B87000" />
+            <rect x="42" y="94" width="36" height="6" rx="2" fill="url(#goldGrad)" />
+          </svg>
+        </div>
+
+        <div class="title-card">
+          <div class="title-burst left" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h1>
+            <span class="title-main" id="siteTitle">CHERRIES / CROSS</span>
+            <span class="title-sub" id="siteSubtitle">COMPLETED RESPONSES</span>
+          </h1>
+          <div class="title-burst right" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Right Balloons SVG -->
+        <div class="balloons-wrap" aria-hidden="true">
+          <svg viewBox="0 0 130 130" class="balloons-svg">
+            <!-- Strings -->
+            <path d="M40 78 Q35 102 48 124" stroke="#94A3B8" stroke-width="2" fill="none" />
+            <path d="M84 74 Q82 100 68 124" stroke="#94A3B8" stroke-width="2" fill="none" />
+            <path d="M106 96 Q98 112 84 126" stroke="#94A3B8" stroke-width="2" fill="none" />
+            <!-- Blue Balloon -->
+            <ellipse cx="40" cy="44" rx="26" ry="32" fill="#2B8AE8" />
+            <ellipse cx="31" cy="32" rx="7" ry="12" fill="#FFFFFF" opacity="0.35" transform="rotate(-20 31 32)" />
+            <polygon points="36,76 44,76 40,81" fill="#1D6FC2" />
+            <!-- Pink Balloon -->
+            <ellipse cx="84" cy="42" rx="24" ry="30" fill="#F0528B" />
+            <ellipse cx="75" cy="30" rx="6" ry="11" fill="#FFFFFF" opacity="0.35" transform="rotate(-20 75 30)" />
+            <polygon points="80,72 88,72 84,77" fill="#D1366E" />
+            <!-- Yellow Balloon -->
+            <ellipse cx="106" cy="74" rx="18" ry="22" fill="#FFC82C" />
+            <ellipse cx="99" cy="66" rx="4" ry="8" fill="#FFFFFF" opacity="0.4" transform="rotate(-20 99 66)" />
+            <polygon points="103,96 109,96 106,100" fill="#D99E00" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Gold Ribbon Total Counter -->
+      <div class="ribbon-wrap">
+        <div class="ribbon-tail left" aria-hidden="true"></div>
+        <div class="ribbon-body">
+          <span id="totalResponses" class="total-number">0</span>
+        </div>
+        <div class="ribbon-tail right" aria-hidden="true"></div>
+      </div>
+
+      <div class="ribbon-sub-pill">
+        <span class="star">★</span>
+        <span>COMPLETED RESPONSES</span>
+        <span class="star">★</span>
+      </div>
+    </header>
+
+    <!-- Two-Column Breakdown -->
+    <section class="boards-grid">
+      <!-- Inviter Card (Blue) -->
+      <article class="board-card board-blue">
+        <div class="board-header">
+          <div class="board-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <circle cx="13" cy="12" r="5" fill="#1E3A8A" />
+              <path d="M4 28 C4 21, 22 21, 22 28 Z" fill="#1E3A8A" />
+              <circle cx="24" cy="14" r="4" fill="#F59E0B" />
+              <path d="M18 28 C18 22, 32 22, 32 28 Z" fill="#F59E0B" />
+            </svg>
+          </div>
+          <h2>COMPLETED RESPONSES BY INVITER</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invited By</th>
+                <th class="num-col">Count</th>
+              </tr>
+            </thead>
+            <tbody id="inviterBody">
+              <tr><td colspan="2" class="empty-row">Loading inviter data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="board-footer">
+          <span>TOTAL</span>
+          <span id="inviterTotal" class="footer-count">0</span>
+        </div>
+      </article>
+
+      <!-- Country Card (Purple) -->
+      <article class="board-card board-purple">
+        <div class="board-header">
+          <div class="board-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14" fill="#38BDF8" stroke="#1E40AF" stroke-width="2" />
+              <path d="M10 12 Q16 8 20 14 Q24 18 18 24 Q12 22 10 12 Z" fill="#22C55E" />
+              <path d="M23 10 Q28 12 27 20 Q23 22 22 16 Z" fill="#22C55E" />
+            </svg>
+          </div>
+          <h2>COMPLETED RESPONSES BY COUNTRY</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th class="num-col">Count</th>
+              </tr>
+            </thead>
+            <tbody id="countryBody">
+              <tr><td colspan="2" class="empty-row">Loading country data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="board-footer">
+          <span>TOTAL LISTED BY COUNTRY</span>
+          <span id="countryTotal" class="footer-count">0</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom Info Banner -->
+    <footer class="info-banner" id="infoBanner">
+      <span class="info-icon" aria-hidden="true">i</span>
+      <span id="infoMessage">Loading live summary from Google Sheets...</span>
+    </footer>
+  </main>
+
+  <div class="bottom-wave" aria-hidden="true"></div>
+
+  <!-- Settings Modal -->
+  <dialog id="settingsDialog" class="settings-dialog no-print">
+    <form method="dialog" id="settingsForm" class="settings-form">
+      <h3>Dashboard Connection Settings</h3>
+      <p class="settings-help">
+        Reads your Google Sheet in <strong>read-only</strong> mode. Your sheet is never modified.
+      </p>
+
+      <label>
+        <span>Google Sheet ID</span>
+        <input type="text" id="cfgSheetId" required />
+      </label>
+
+      <label>
+        <span>Sheet Tab GID</span>
+        <input type="text" id="cfgGid" required />
+      </label>
+
+      <label>
+        <span>Read-Only Apps Script URL (optional, for private sheets)</span>
+        <input type="url" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </label>
+
+      <div class="settings-row">
+        <label>
+          <span>Inviter Column Name (optional)</span>
+          <input type="text" id="cfgInviterCol" placeholder="Auto-detect (e.g. Invited By)" />
+        </label>
+        <label>
+          <span>Country Column Name (optional)</span>
+          <input type="text" id="cfgCountryCol" placeholder="Auto-detect (e.g. Country)" />
+        </label>
+      </div>
+
+      <div class="settings-actions">
+        <button type="button" id="resetSettingsBtn" class="btn-secondary">Reset Defaults</button>
+        <div class="spacer"></div>
+        <button type="button" id="cancelSettingsBtn" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Save &amp; Reload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
