@@ -343,47 +343,9 @@ function scheduleAutoRefresh() {
   }
 }
 
-function initSettingsModal() {
-  const dialog = document.getElementById("settingsDialog");
-  const form = document.getElementById("settingsForm");
-
-  document.getElementById("settingsBtn").addEventListener("click", () => {
-    document.getElementById("cfgSheetId").value = config.sheetId;
-    document.getElementById("cfgGid").value = config.gid;
-    document.getElementById("cfgAppsScriptUrl").value = config.appsScriptUrl;
-    document.getElementById("cfgInviterCol").value = config.inviterCol;
-    document.getElementById("cfgCountryCol").value = config.countryCol;
-    dialog.showModal();
-  });
-
-  document.getElementById("cancelSettingsBtn").addEventListener("click", () => {
-    dialog.close();
-  });
-
-  document.getElementById("resetSettingsBtn").addEventListener("click", () => {
-    saveConfig(DEFAULT_CONFIG);
-    dialog.close();
-    refreshDashboard();
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    saveConfig({
-      sheetId: document.getElementById("cfgSheetId").value.trim(),
-      gid: document.getElementById("cfgGid").value.trim(),
-      appsScriptUrl: document.getElementById("cfgAppsScriptUrl").value.trim(),
-      inviterCol: document.getElementById("cfgInviterCol").value.trim(),
-      countryCol: document.getElementById("cfgCountryCol").value.trim(),
-    });
-    dialog.close();
-    refreshDashboard();
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("refreshBtn").addEventListener("click", refreshDashboard);
   document.getElementById("autoRefreshCheck").addEventListener("change", scheduleAutoRefresh);
-  initSettingsModal();
   refreshDashboard();
   scheduleAutoRefresh();
 });

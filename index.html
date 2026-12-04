@@ -43,9 +43,6 @@
         <input id="autoRefreshCheck" type="checkbox" checked />
         <span>Auto-update (60s)</span>
       </label>
-      <button id="settingsBtn" class="tool-btn" type="button" title="Configure column names or Apps Script URL">
-        ⚙ Settings
-      </button>
     </div>
   </div>
 
@@ -213,49 +210,6 @@
   </main>
 
   <div class="bottom-wave" aria-hidden="true"></div>
-
-  <!-- Settings Modal -->
-  <dialog id="settingsDialog" class="settings-dialog no-print">
-    <form method="dialog" id="settingsForm" class="settings-form">
-      <h3>Dashboard Connection Settings</h3>
-      <p class="settings-help">
-        Reads your Google Sheet in <strong>read-only</strong> mode. Your sheet is never modified.
-      </p>
-
-      <label>
-        <span>Google Sheet ID</span>
-        <input type="text" id="cfgSheetId" required />
-      </label>
-
-      <label>
-        <span>Sheet Tab GID</span>
-        <input type="text" id="cfgGid" required />
-      </label>
-
-      <label>
-        <span>Read-Only Apps Script URL (optional, for private sheets)</span>
-        <input type="url" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-      </label>
-
-      <div class="settings-row">
-        <label>
-          <span>Inviter Column Name (optional)</span>
-          <input type="text" id="cfgInviterCol" placeholder="Auto-detect (e.g. Invited By)" />
-        </label>
-        <label>
-          <span>Country Column Name (optional)</span>
-          <input type="text" id="cfgCountryCol" placeholder="Auto-detect (e.g. Country)" />
-        </label>
-      </div>
-
-      <div class="settings-actions">
-        <button type="button" id="resetSettingsBtn" class="btn-secondary">Reset Defaults</button>
-        <div class="spacer"></div>
-        <button type="button" id="cancelSettingsBtn" class="btn-secondary">Cancel</button>
-        <button type="submit" class="btn-primary">Save &amp; Reload</button>
-      </div>
-    </form>
-  </dialog>
 
   <script src="app.js"></script>
 </body>
